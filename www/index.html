@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The Inner Law — Affirmations</title>
+<style>
+:root{
+  --sat:0px; --sab:0px;
+  --bg:#09090b; --bg2:#0e0e11; --surface:#131316; --surface2:#1a1a1e;
+  --line:#26262b; --line-amber:rgba(251,191,36,.16);
+  --text:#f4f4f5; --muted:#a1a1aa; --faint:#71717a;
+  --amber:#fbbf24; --amber2:#f59e0b; --amber-dim:rgba(251,191,36,.10);
+  --navy:#0a1628;
+  --serif:Georgia,'Noto Serif','Times New Roman',serif;
+  --sans:-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);}
+body{padding-top:var(--sat); padding-bottom:calc(64px + var(--sab)); overflow-x:hidden;}
+button{font-family:var(--sans); cursor:pointer;}
+h1,h2,h3{margin:0;}
+.glow{position:fixed; border-radius:50%; filter:blur(110px); pointer-events:none; z-index:0;}
+.glow-a{width:480px;height:480px; top:-180px; left:50%; margin-left:-240px; background:rgba(245,158,11,.055);}
+.glow-b{width:380px;height:380px; bottom:-140px; right:-120px; background:rgba(245,158,11,.045);}
+#app{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:0 20px;}
+.view{display:none;}
+.view.on{display:block;}
+/* ---------- header / landing ---------- */
+.brand{text-align:center; padding:34px 0 6px;}
+.sunmark{width:64px;height:64px;margin:0 auto 14px;}
+.brand h1{font-family:var(--serif); font-weight:600; font-size:34px; letter-spacing:.01em;}
+.brand .tag{color:var(--muted); font-size:14.5px; margin-top:7px; letter-spacing:.02em;}
+.counters{display:flex; justify-content:center; gap:26px; margin:20px 0 4px; flex-wrap:wrap;}
+.counter{display:flex; align-items:center; gap:7px; color:var(--muted); font-size:13.5px;}
+.counter b{color:var(--text); font-weight:600;}
+.counter .ic{color:var(--amber); font-size:15px;}
+.daily{margin:22px 0 8px; border:1px solid var(--line-amber); border-radius:var(--r-lg);
+  background:linear-gradient(135deg, rgba(69,26,3,.32), rgba(24,24,27,.55) 55%, rgba(9,9,11,.65));
+  padding:26px 24px; position:relative; overflow:hidden;}
+.daily .orb{position:absolute; width:190px;height:190px;border-radius:50%; right:-60px; top:-70px;
+  background:rgba(245,158,11,.13); filter:blur(46px);}
+.daily .kicker{display:flex; align-items:center; gap:8px; color:var(--amber); font-size:11px;
+  letter-spacing:.3em; text-transform:uppercase; position:relative;}
+.daily .txt{font-family:var(--serif); font-size:23px; line-height:1.45; margin:16px 0 14px; position:relative;}
+.daily .cat{color:rgba(252,211,77,.62); font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; position:relative;}
+.daily .hear{margin-top:18px; position:relative;}
+.section{margin:30px 0 0;}
+.section h2{font-family:var(--serif); font-size:21px; font-weight:600; margin-bottom:10px;}
+.section p{color:var(--muted); font-size:14.5px; line-height:1.65; margin:0 0 10px;}
+.section p b{color:var(--text); font-weight:600;}
+.howto{margin:6px 0 0; padding:0; list-style:none; counter-reset:step;}
+.howto li{display:flex; gap:13px; padding:9px 0; color:var(--muted); font-size:14.5px; line-height:1.55;}
+.howto li::before{counter-increment:step; content:counter(step); flex:0 0 auto; width:24px; height:24px;
+  border-radius:50%; border:1px solid var(--line-amber); color:var(--amber); font-size:12.5px;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;}
+.fvp{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px;}
+@media (max-width:560px){ .fvp{grid-template-columns:1fr;} }
+.fvcol{border:1px solid var(--line); border-radius:var(--r-md); padding:16px; background:var(--surface);}
+.fvcol.pro{border-color:var(--line-amber); background:linear-gradient(160deg, rgba(69,26,3,.22), var(--surface) 60%);}
+.fvcol h3{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+.fvcol.pro h3{color:var(--amber);}
+.fvcol ul{margin:0; padding:0; list-style:none;}
+.fvcol li{font-size:13.5px; color:var(--muted); line-height:1.5; padding:4px 0 4px 18px; position:relative;}
+.fvcol li::before{content:"—"; position:absolute; left:0; color:var(--faint);}
+.fvcol .price{font-family:var(--serif); font-size:19px; color:var(--text); margin-top:10px;}
+/* ---------- mode toggle / chips ---------- */
+.toggle{display:flex; background:var(--surface2); border-radius:999px; padding:4px; margin:24px 0 16px;}
+.toggle button{flex:1; border:0; background:transparent; color:var(--muted); border-radius:999px;
+  padding:10px 0; font-size:14.5px; display:flex; align-items:center; justify-content:center; gap:8px;}
+.toggle button.on{background:var(--amber); color:#181207; font-weight:600;}
+.chips{display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:transparent; color:var(--faint);
+  border-radius:999px; padding:7px 13px; font-size:12.5px; white-space:nowrap;}
+.chip.on{border-color:rgba(251,191,36,.4); background:var(--amber-dim); color:#fcd34d;}
+.chip .n{opacity:.75; margin-left:4px;}
+/* ---------- play / flash cards ---------- */
+.pcard{border:1px solid var(--line-amber); border-radius:var(--r-lg); margin-top:8px;
+  background:linear-gradient(180deg, rgba(39,39,42,.55), rgba(9,9,11,.7));
+  padding:30px 24px 22px; min-height:300px; display:flex; flex-direction:column; position:relative;}
+.pcard .sym{font-size:21px; color:var(--amber); text-align:center;}
+.pcard .ccat{color:var(--faint); font-size:11px; letter-spacing:.25em; text-transform:uppercase; text-align:center; margin-top:8px;}
+.pcard .ctext{font-family:var(--serif); font-size:25px; line-height:1.5; text-align:center; margin:20px 0 8px; flex:1;}
+.pcard .pos{color:var(--faint); font-size:12.5px; text-align:center;}
+.favbtn{position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--line); background:rgba(9,9,11,.35); color:var(--faint); font-size:17px;}
+.favbtn.on{color:var(--amber); border-color:rgba(251,191,36,.45);}
+.progress{height:4px; background:#27272a; border-radius:99px; margin:16px 0 6px; overflow:hidden;}
+.progress i{display:block; height:100%; background:linear-gradient(90deg, rgba(245,158,11,.6), #fcd34d); border-radius:99px; transition:width .25s ease;}
+.controls{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px;}
+.cbtn{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:50%;
+  width:46px; height:46px; font-size:16px; display:flex; align-items:center; justify-content:center;}
+.cbtn.on{border-color:rgba(251,191,36,.4); color:#fcd34d; background:var(--amber-dim);}
+.playbtn{width:64px; height:64px; border:0; border-radius:50%; color:#181207; font-size:22px;
+  background:linear-gradient(135deg, var(--amber), var(--amber2)); box-shadow:0 8px 24px rgba(245,158,11,.22);
+  display:flex; align-items:center; justify-content:center;}
+.ratebtn{min-width:62px; height:46px; border-radius:999px; width:auto; padding:0 12px; font-size:13px;}
+.voicebox{margin-top:20px; border-top:1px solid var(--line); padding-top:16px;}
+.voicebox .row{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.voicebox label{font-size:12.5px; color:var(--faint); width:44px; flex:0 0 auto; letter-spacing:.06em; text-transform:uppercase;}
+.voicebox select{flex:1; background:var(--surface2); color:var(--text); border:1px solid var(--line);
+  border-radius:var(--r-sm); padding:9px; font-size:13.5px; min-width:0;}
+.voicebox input[type=range]{flex:1; accent-color:var(--amber);}
+.voicebox .val{font-size:13px; color:var(--muted); width:30px; text-align:right;}
+.locknote{color:var(--faint); font-size:13px; text-align:center; padding:6px 0 2px;}
+.locknote button{background:none; border:0; color:var(--amber); font-size:13px; padding:0;}
+/* flashcards */
+.fcard{perspective:1600px; margin-top:8px;}
+.fcard .inner{position:relative; transform-style:preserve-3d; transition:transform .6s ease; min-height:320px;}
+.fcard.flip .inner{transform:rotateY(180deg);}
+.fcard .face{position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border:1px solid var(--line-amber); border-radius:var(--r-lg); padding:30px 24px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:linear-gradient(180deg, rgba(39,39,42,.55), rgba(9,9,11,.7));}
+.fcard .back{transform:rotateY(180deg); background:linear-gradient(150deg, rgba(69,26,3,.4), rgba(9,9,11,.88));}
+.fcard .tap{color:#52525b; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; margin-top:16px;}
+.fcard .bsym{font-size:44px; color:var(--amber);}
+.fcard .bcat{font-family:var(--serif); font-size:23px; color:#fef3c7; margin:12px 0 6px;}
+.fcard .bcount{color:var(--muted); font-size:13.5px;}
+.fcard .bactions{display:flex; gap:10px; margin-top:22px;}
+.fnav{display:flex; align-items:center; justify-content:space-between; margin-top:16px;}
+.fnav .pos{color:var(--faint); font-size:12.5px;}
+.kbd{color:#52525b; font-size:11.5px; text-align:center; margin-top:14px;}
+/* ---------- generic ---------- */
+.btn{border:1px solid var(--line); background:var(--surface2); color:var(--text); border-radius:999px;
+  padding:11px 20px; font-size:14px;}
+.btn.amber{background:linear-gradient(135deg, var(--amber), var(--amber2)); color:#181207; border:0; font-weight:600;}
+.btn.ghost{background:transparent;}
+.btn:disabled{opacity:.45;}
+.btnrow{display:flex; gap:10px; flex-wrap:wrap;}
+.backbar{display:flex; align-items:center; padding:18px 0 6px;}
+.backbtn{border:0; background:none; color:var(--amber); font-size:15px; padding:6px 4px; display:flex; align-items:center; gap:2px;}
+.subhead{font-family:var(--serif); font-size:26px; font-weight:600; margin:6px 0 4px;}
+.subsub{color:var(--muted); font-size:14px; line-height:1.6;}
+.statecard{border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); padding:16px; margin:16px 0;}
+.statecard .st{font-size:15px; font-weight:600;}
+.statecard .ss{color:var(--muted); font-size:13px; margin-top:4px; line-height:1.55;}
+.field{margin:14px 0;}
+.field label{display:block; font-size:12.5px; color:var(--faint); letter-spacing:.06em; text-transform:uppercase; margin-bottom:7px;}
+.field input[type=text]{width:100%; background:var(--surface2); border:1px solid var(--line); border-radius:var(--r-sm);
+  color:var(--text); padding:12px; font-size:15px;}
+.err{color:#fca5a5; font-size:13px; min-height:18px; margin-top:6px;}
+.okmsg{color:#fcd34d; font-size:13px; min-height:18px; margin-top:6px;}
+.plist{margin:10px 0;}
+.plitem{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:var(--r-md);
+  background:var(--surface); padding:13px 14px; margin-bottom:9px;}
+.plitem .nm{flex:1; font-size:14.5px; min-width:0;}
+.plitem .meta{color:var(--faint); font-size:12px;}
+.plitem button{border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:6px 12px; font-size:12.5px;}
+.plitem button.amberb{color:#fcd34d; border-color:rgba(251,191,36,.4);}
+.qitem{display:flex; gap:10px; padding:11px 2px; border-bottom:1px solid var(--line); align-items:flex-start;}
+.qitem .qt{flex:1; font-size:13.5px; line-height:1.5; color:var(--text);}
+.qitem .qc{color:var(--faint); font-size:11px; letter-spacing:.12em; text-transform:uppercase;}
+.qitem button{border:0; background:none; color:var(--faint); font-size:15px; padding:2px 4px;}
+.empty{color:var(--faint); font-size:14px; text-align:center; padding:26px 0;}
+.divider{border-top:1px solid var(--line); margin:24px 0;}
+.small{font-size:12.5px; color:var(--faint); line-height:1.6;}
+/* ---------- tab bar ---------- */
+#tabbar{position:fixed; left:0; right:0; bottom:0; z-index:5; background:rgba(14,14,17,.97);
+  border-top:1px solid var(--line); padding-bottom:var(--sab); display:flex;}
+#tabbar button{flex:1; border:0; background:none; color:var(--faint); padding:10px 0 9px; font-size:11px;
+  display:flex; flex-direction:column; align-items:center; gap:3px;}
+#tabbar button .ti{font-size:19px; line-height:1;}
+#tabbar button.on{color:var(--amber);}
+#toast{position:fixed; left:50%; bottom:calc(84px + var(--sab)); transform:translateX(-50%) translateY(16px);
+  background:var(--surface2); color:var(--text); border:1px solid var(--line); border-radius:999px;
+  padding:10px 18px; font-size:13.5px; opacity:0; pointer-events:none; transition:all .25s ease; z-index:9; max-width:88vw; text-align:center;}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  .fcard .inner{transition:none;} .progress i{transition:none;} #toast{transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<div id="app">
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="brand">
+      <svg class="sunmark" viewBox="0 0 108 108" aria-hidden="true">
+        <defs><linearGradient id="smg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fde68a"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
+        </linearGradient></defs>
+        <path d="M24 62 a30 30 0 0 1 60 0 Z" fill="url(#smg)"/>
+        <g stroke="url(#smg)" stroke-width="5" stroke-linecap="round">
+          <line x1="18" y1="72" x2="90" y2="72"/><line x1="26" y1="83" x2="82" y2="83"/><line x1="36" y1="94" x2="72" y2="94"/>
+        </g>
+      </svg>
+      <h1>The Inner Law</h1>
+      <div class="tag">Affirmations of wealth, faith, and purpose</div>
+    </div>
+    <div class="counters">
+      <span class="counter"><span class="ic">▲</span><b id="ct-streak">0</b>&nbsp;day streak</span>
+      <span class="counter"><span class="ic">♥</span><b id="ct-saved">0</b>&nbsp;saved</span>
+      <span class="counter"><b id="ct-seen">0 / 163</b>&nbsp;seen</span>
+    </div>
+    <div class="daily">
+      <div class="orb"></div>
+      <div class="kicker">☀ Today's Affirmation</div>
+      <div class="txt" id="daily-text"></div>
+      <div class="cat" id="daily-cat"></div>
+      <div class="hear"><button class="btn amber" id="daily-hear">▶ Hear today's affirmation</button></div>
+    </div>
+
+    <div class="toggle" role="tablist">
+      <button id="tg-listen" class="on">🎧 Listen</button>
+      <button id="tg-cards">▦ Flashcards</button>
+    </div>
+    <div class="chips" id="chips"></div>
+
+    <div id="mode-listen">
+      <div class="pcard">
+        <button class="favbtn" id="pl-fav" aria-label="Favorite">♥</button>
+        <div class="sym" id="pl-sym">✦</div>
+        <div class="ccat" id="pl-cat"></div>
+        <div class="ctext" id="pl-text"></div>
+        <div class="pos" id="pl-pos"></div>
+        <div class="progress"><i id="pl-bar" style="width:0%"></i></div>
+        <div class="controls">
+          <button class="cbtn" id="pl-shuffle" aria-label="Shuffle">🔀</button>
+          <button class="cbtn" id="pl-prev" aria-label="Previous">⏮</button>
+          <button class="playbtn" id="pl-play" aria-label="Play or pause">▶</button>
+          <button class="cbtn" id="pl-next" aria-label="Next">⏭</button>
+          <button class="cbtn ratebtn" id="pl-rate">0.9×</button>
+        </div>
+        <div class="voicebox" id="voicebox">
+          <div class="row"><label>Voice</label><select id="vc-select"></select>
+            <button class="btn ghost" id="vc-test" style="padding:8px 14px;">Test</button></div>
+          <div class="row"><label>Pitch</label><input type="range" id="vc-pitch" min="0.5" max="1.5" step="0.1" value="1">
+            <span class="val" id="vc-pitch-val">1.0</span></div>
+        </div>
+        <div class="locknote" id="voice-lock" style="display:none">Voice, pitch and playlists are Pro.
+          <button id="voice-lock-go">See Pro</button></div>
+        <div class="btnrow" style="justify-content:center; margin-top:14px;">
+          <button class="btn ghost" id="pl-addpl">＋ Add to playlist</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mode-cards" style="display:none">
+      <div class="fcard" id="fcard">
+        <div class="inner">
+          <div class="face front">
+            <div class="sym" id="fc-sym" style="font-size:21px;color:var(--amber);">✦</div>
+            <div class="ccat" id="fc-cat"></div>
+            <div class="ctext" id="fc-text" style="font-family:var(--serif); font-size:24px; line-height:1.5; margin-top:18px;"></div>
+            <div class="tap">Tap to reveal</div>
+          </div>
+          <div class="face back">
+            <div class="bsym" id="fc-bsym">✦</div>
+            <div class="bcat" id="fc-bcat"></div>
+            <div class="bcount" id="fc-bcount"></div>
+            <div class="bactions">
+              <button class="btn" id="fc-fav">♥ Favorite</button>
+              <button class="btn" id="fc-seen">✓ Mark seen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fnav">
+        <button class="btn ghost" id="fc-prev">‹ Previous</button>
+        <span class="pos" id="fc-pos"></span>
+        <button class="btn ghost" id="fc-next">Next ›</button>
+      </div>
+      <div class="kbd">Tap the card to flip it. Mark seen feeds your streak.</div>
+    </div>
+
+    <div class="section">
+      <h2>What this is</h2>
+      <p><b>The Inner Law</b> is a collection of 163 affirmations on wealth, faith, and purpose —
+      built to be heard and repeated until the words stop being words and start being how you think.
+      Open it in the morning, press play, and let the set run. Open it at night and let the
+      Sleep &amp; Night set be the last thing your mind hears.</p>
+      <p>Everything lives on this device. No account, no sign-in, no feed, nothing uploaded anywhere.
+      Your favorites, your seen count, and your streak are yours alone.</p>
+    </div>
+    <div class="section">
+      <h2>Free and Pro, in plain words</h2>
+      <div class="fvp">
+        <div class="fvcol">
+          <h3>Free — forever</h3>
+          <ul>
+            <li>Today's affirmation, every day</li>
+            <li>Listen mode across all 13 categories and all 163 affirmations</li>
+            <li>Flashcards, favorites, seen tracking and your day streak</li>
+          </ul>
+          <div class="price">$0</div>
+        </div>
+        <div class="fvcol pro">
+          <h3>Pro — one unlock</h3>
+          <ul>
+            <li>Voice picker, playback speed and pitch controls</li>
+            <li>Custom playlists — build your own listening queues</li>
+          </ul>
+          <div class="price">$0.99, once</div>
+          <div class="btnrow" style="margin-top:12px;"><button class="btn amber" id="home-gopro">Go Pro</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>How to use it</h2>
+      <ol class="howto">
+        <li>Start on Listen. Pick a category chip — or leave it on All — and press play.</li>
+        <li>Let the set run. It advances on its own, affirmation to affirmation.</li>
+        <li>Tap the heart on anything that lands. It joins your saved set.</li>
+        <li>Switch to Flashcards when you want to work actively instead of listening.</li>
+        <li>Come back tomorrow. A new affirmation is waiting, and your streak grows.</li>
+        <li>With Pro, shape the sound (voice, speed, pitch) and build playlists for the morning, the drive, and the night.</li>
+      </ol>
+    </div>
+    <div style="height:14px"></div>
+  </section>
+
+  <!-- ================= PRO ================= -->
+  <section class="view" id="view-pro">
+    <div class="backbar"><button class="backbtn" data-back>‹ Home</button></div>
+    <div class="subhead">The Inner Law Pro</div>
+    <div class="subsub">One unlock. No subscription, no trial clock, nothing recurring — pay once and Pro is yours on this device for good.</div>
+    <div class="statecard">
+      <div class="st" id="pro-state">Free</div>
+      <div class="ss" id="pro-state-sub">You are on the free tier. Everything below unlocks the moment Pro is yours.</div>
+    </div>
+    <div class="section" style="margin-top:18px;">
+      <h2>What Pro adds</h2>
+      <p><b>Voice controls.</b> Pick the voice that reads to you, set the playback speed
+      (0.7×–1.2×) and the pitch — and hear a test line before you commit.</p>
+      <p><b>Custom playlists.</b> Build your own listening queues from any affirmations in the
+      library — a morning set, a night set, a set for the hard days — and play them straight through.</p>
+      <h2 style="margin-top:20px;">What Pro never changes</h2>
+      <p>All 163 affirmations stay free. Today's affirmation stays free. Listen mode and
+      Flashcards stay free. Pro shapes the sound and the order — it never holds the words hostage.</p>
+    </div>
+    <div class="btnrow" style="margin:18px 0 4px;">
+      <button class="btn amber" id="pro-buy">Unlock Pro — $0.99</button>
+      <button class="btn" id="pro-restore">Restore purchase</button>
+    </div>
+    <div class="small" id="pro-billing-note"></div>
+    <div class="divider"></div>
+  </section>
+
+  <!-- ================= PLAYLISTS ================= -->
+  <section class="view" id="view-playlists">
+    <div class="backbar"><button class="backbtn" data-back>‹ Home</button></div>
+    <div class="subhead">Your playlists</div>
+    <div class="subsub">Pro queues, built from the library. Tap Play on any playlist and Listen mode runs it straight through.</div>
+    <div id="pl-lock" style="display:none; margin-top:18px;">
+      <div class="statecard" style="margin:0;">
+        <div class="st">Playlists are Pro</div>
+        <div class="ss">Custom playlists unlock with Pro — $0.99, once. All 163 affirmations stay free either way.</div>
+        <div class="btnrow" style="margin-top:12px;"><button class="btn amber" id="pl-lock-go">See Pro</button></div>
+      </div>
+    </div>
+    <div class="field" id="pl-create-wrap" style="margin-top:18px;">
+      <label for="pl-new-name">New playlist</label>
+      <input type="text" id="pl-new-name" placeholder="e.g. Morning set" autocomplete="off">
+      <div class="btnrow" style="margin-top:10px;"><button class="btn amber" id="pl-create">Create playlist</button></div>
+      <div class="err" id="pl-create-err"></div>
+    </div>
+    <div class="plist" id="pl-list"></div>
+  </section>
+
+  <!-- ================= PLAYLIST DETAIL ================= -->
+  <section class="view" id="view-pldetail">
+    <div class="backbar"><button class="backbtn" data-back>‹ Playlists</button></div>
+    <div class="subhead" id="pd-name">Playlist</div>
+    <div class="subsub" id="pd-meta"></div>
+    <div class="btnrow" style="margin:14px 0 4px;">
+      <button class="btn amber" id="pd-play">▶ Play this playlist</button>
+      <button class="btn ghost" id="pd-delete">Delete playlist</button>
+    </div>
+    <div id="pd-items"></div>
+  </section>
+
+  <!-- ================= MORE ================= -->
+  <section class="view" id="view-more">
+    <div class="backbar"><button class="backbtn" data-back>‹ Home</button></div>
+    <div class="subhead">More</div>
+    <div class="statecard">
+      <div class="st" id="more-state">Free</div>
+      <div class="ss" id="more-state-sub"></div>
+      <div class="btnrow" style="margin-top:12px;">
+        <button class="btn amber" id="more-gopro">See Pro</button>
+        <button class="btn" id="more-playlists">Your playlists</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="section" style="margin-top:0;">
+      <h2>Your data</h2>
+      <p>Everything is stored on this device only: favorites, seen marks, streak, voice
+      settings and playlists. Back it up to a file you own, or restore from one.</p>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="more-export">Export backup</button>
+      <button class="btn" id="more-import">Import backup</button>
+      <input type="file" id="more-file" accept="application/json,.json" style="display:none">
+    </div>
+    <div class="okmsg" id="more-data-msg"></div>
+    <div class="divider"></div>
+    <p class="small">The Inner Law — Affirmations of wealth, faith, and purpose.<br>
+    Version 1.0.0 · 163 affirmations · Works fully offline.<br>
+    No accounts, no ads, no tracking. Nothing you do in this app leaves your device
+    except a backup file you choose to export.</p>
+  </section>
+</div>
+
+<nav id="tabbar">
+  <button data-tab="home" class="on"><span class="ti">☀</span>Home</button>
+  <button data-tab="playlists"><span class="ti">☰</span>Playlists</button>
+  <button data-tab="more"><span class="ti">•••</span>More</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* The Inner Law — single-file offline app. All data in localStorage. No network, ever.
+   Rebuilt natively from the Base44 capture of 2026-11-19 (Jim's own app + library). */
+const $ = (id)=>document.getElementById(id);
+const LS='innerlaw_v1', LSPRO='innerlaw_pro';
+
+/* ================= categories + library (data injected at assemble time) ================= */
+const CATEGORIES = [
+  { id: "all", name: "All", symbol: "✦" },
+  { id: "peace_prosperity", name: "Peace & Prosperity", symbol: "✦" },
+  { id: "sleep_night", name: "Sleep & Night", symbol: "☾" },
+  { id: "gratitude", name: "Gratitude", symbol: "❧" },
+  { id: "divine_rhythm", name: "Divine Rhythm", symbol: "❀" },
+  { id: "circulation", name: "Circulation & Giving", symbol: "↻" },
+  { id: "reflection", name: "Reflection & Confidence", symbol: "◈" },
+  { id: "faith", name: "Faith & Certainty", symbol: "✸" },
+  { id: "thought_mastery", name: "Mastery of Thought", symbol: "✧" },
+  { id: "definite_aim", name: "Definite Aim", symbol: "➤" },
+  { id: "identity", name: "Identity", symbol: "❖" },
+  { id: "repetition", name: "Repetition & Becoming", symbol: "⟳" },
+  { id: "boldness", name: "Boldness & the Impossible", symbol: "⚔" },
+  { id: "action_urgency", name: "Action & Urgency", symbol: "⚡" }
+];
+/* 163 affirmations, ascending-ID file order (daily-pick index math per capture). */
+const AFFIRMATIONS = [
+  { id: 1, c: "peace_prosperity", t: "I am at peace. I am rich in thought. I am aligned with the law of increase. Prosperity moves through me with ease. I am grateful and I tell no one." },
+  { id: 2, c: "peace_prosperity", t: "I create in silence and life rewards me quietly." },
+  { id: 3, c: "peace_prosperity", t: "My faith needs no witness; my results will speak." },
+  { id: 4, c: "peace_prosperity", t: "I protect my growing wealth by keeping peace within." },
+  { id: 5, c: "sleep_night", t: "While I sleep, my mind builds prosperity." },
+  { id: 6, c: "sleep_night", t: "Infinite intelligence works while I am still." },
+  { id: 7, c: "sleep_night", t: "I release all care. I have done my part today. Infinite intelligence now does the rest." },
+  { id: 8, c: "gratitude", t: "I am grateful for all that has been given and I am ready for more." },
+  { id: 9, c: "gratitude", t: "I am thankful for today's lessons. I will act with courage tomorrow. Infinite intelligence guides my path." },
+  { id: 10, c: "gratitude", t: "I am grateful that my purpose is fulfilled in divine order." },
+  { id: 11, c: "peace_prosperity", t: "I am rich in thought. I am peaceful in spirit. I am guided toward all that is mine. My mind and infinite intelligence are one in purpose." },
+  { id: 12, c: "sleep_night", t: "While I sleep, my mind builds prosperity. Infinite intelligence works while I am still. I am safe, guided, and supplied." },
+  { id: 13, c: "divine_rhythm", t: "My thought beats in rhythm with abundance. I move at the pace of divine order." },
+  { id: 14, c: "divine_rhythm", t: "Nothing in haste, nothing in fear, everything on time." },
+  { id: 15, c: "divine_rhythm", t: "I am in harmony with the rhythm of success. The law of order moves through my affairs." },
+  { id: 16, c: "divine_rhythm", t: "I move only in rhythm with divine order." },
+  { id: 17, c: "divine_rhythm", t: "I am never late, never early, always right on time." },
+  { id: 18, c: "divine_rhythm", t: "All things unfold in perfect rhythm. My desires move toward me in divine order. I am calm, patient, and certain." },
+  { id: 19, c: "divine_rhythm", t: "I move at the pace of divine order. Nothing can be delayed, nothing can be denied. I am in perfect rhythm with infinite intelligence." },
+  { id: 20, c: "divine_rhythm", t: "I live in rhythm with infinite intelligence. Prosperity moves toward me in perfect time. I am calm, patient, and certain." },
+  { id: 21, c: "circulation", t: "What I give returns multiplied." },
+  { id: 22, c: "circulation", t: "I give joyfully, for I live in infinite supply." },
+  { id: 23, c: "circulation", t: "Money flows to me and through me in ever-increasing measure. I am a wise channel of circulation." },
+  { id: 24, c: "circulation", t: "I give because I trust the law of return." },
+  { id: 25, c: "circulation", t: "Circulation is creation. I withhold nothing from good." },
+  { id: 26, c: "circulation", t: "I am open to receive all that infinite intelligence sends. Every good I give returns multiplied through perfect channels." },
+  { id: 27, c: "circulation", t: "I am thankful that prosperity circulates through me freely. I am blessed to give and worthy to receive." },
+  { id: 28, c: "circulation", t: "I rejoice in the prosperity of others, for it proves that wealth is plentiful. My good multiplies through their success." },
+  { id: 29, c: "circulation", t: "I trust the law of return, for I live in infinite supply. I give joyfully, I receive gratefully, I circulate wisely." },
+  { id: 30, c: "circulation", t: "I send this out in joy, knowing it returns multiplied." },
+  { id: 31, c: "circulation", t: "I am a perfect instrument of circulation. Prosperity flows through me freely. What I give returns multiplied. My gratitude keeps the channel clear." },
+  { id: 32, c: "circulation", t: "Circulation is creation. I withhold nothing from good. I give and therefore I grow. I receive and therefore I serve. I trust the law of return, for I live in infinite supply." },
+  { id: 39, c: "reflection", t: "I am unmoved, for I know my worth. I respond only to truth." },
+  { id: 40, c: "reflection", t: "I am grateful for every reflection, for it teaches me who I am becoming." },
+  { id: 41, c: "reflection", t: "I am a man of calm faith and magnetic confidence. My world respects my belief." },
+  { id: 48, c: "faith", t: "I no longer hope; I know." },
+  { id: 49, c: "faith", t: "My faith is definite, my purpose is clear, my results are inevitable." },
+  { id: 50, c: "faith", t: "I carry myself as one who already possesses what I seek. Infinite intelligence fulfills through me." },
+  { id: 51, c: "faith", t: "Tomorrow every event moves me toward my purpose. I am guided and prospered." },
+  { id: 52, c: "faith", t: "I already possess all that I seek in substance and in law." },
+  { id: 53, c: "faith", t: "I am calm because I am certain. I am certain because I am aligned with infinite intelligence. I am aligned, therefore my results appear." },
+  { id: 54, c: "faith", t: "Today I walk in calm certainty. Everything I require moves toward me in divine order. I am guided, supplied, and secure." },
+  { id: 57, c: "peace_prosperity", t: "I am at peace with prosperity. I no longer chase, I attract. I no longer beg, I allow." },
+  { id: 58, c: "peace_prosperity", t: "Everything I require moves toward me in perfect time and sequence." },
+  { id: 59, c: "peace_prosperity", t: "My wealth serves life. My increase blesses others. My prosperity circulates and returns multiplied." },
+  { id: 60, c: "peace_prosperity", t: "My peace is my wealth; my calm is my crown." },
+  { id: 63, c: "peace_prosperity", t: "All supply flows to me from infinite intelligence in perfect time." },
+  { id: 64, c: "circulation", t: "I give peace and peace returns multiplied. I give faith and faith surrounds me. I give increase and increase flows back." },
+  { id: 65, c: "peace_prosperity", t: "Silence keeps me strong; gratitude keeps me rich." },
+  { id: 66, c: "peace_prosperity", t: "The law works through me continually, quietly, perfectly. I am the expression of order and all I touch prospers." },
+  { id: 67, c: "peace_prosperity", t: "I am at peace with prosperity. The law works through me. My silence is strength. My gratitude is wealth. My faith is fulfillment." },
+  { id: 68, c: "thought_mastery", t: "I am the master of my destiny. My thoughts shape my future. I command wealth to come to me through faith, through decision, and through persistent repetition." },
+  { id: 69, c: "thought_mastery", t: "I am the master of my thoughts. I create wealth through belief and action. Infinite intelligence guides my steps and supplies my needs. I am building a wealthy identity every day, every night without fail." },
+  { id: 70, c: "definite_aim", t: "I am moving daily toward my definite purpose with unshakable faith. The means will appear because I have committed to the end." },
+  { id: 71, c: "thought_mastery", t: "I plant the seed of wealth every night. It is growing even while I sleep. Nothing enters my mind unless I permit it. I choose faith. I choose wealth. My subconscious obeys me because I train it daily with belief and repetition." },
+  { id: 72, c: "thought_mastery", t: "I release the fear of poverty. I was born rich in thought. I do not fear criticism. I walk my own path with calm conviction. My health, youth, and power are under divine control. I trust the law. I trust the timing. I trust my voice." },
+  { id: 73, c: "thought_mastery", t: "I have nothing to fear. I move with decision. I live with purpose. I have power over my own mind, and thought is the builder of all riches. My mind is fertile with belief. I sow only the seeds of wealth." },
+  { id: 75, c: "thought_mastery", t: "We do not doubt, we do not delay, we do not apologize. We build, we expect, we rise." },
+  { id: 76, c: "repetition", t: "I no longer rehearse weakness. I install wealth. I walk in harmony with success. I live in alignment with riches. My identity is forged in repetition, backed by belief, rooted in decision." },
+  { id: 77, c: "thought_mastery", t: "I think in harmony with wealth, greatness, and power. I attract minds that multiply my strength. I am surrounded by influence that builds, never breaks." },
+  { id: 78, c: "thought_mastery", t: "I am in mental harmony with my highest aim. My subconscious is allied with builders, not destroyers. I am protected by the law of mental union and spiritual agreement." },
+  { id: 79, c: "thought_mastery", t: "Infinite intelligence gives me ideas, strength, discipline, and supply. I am one with the law of success. I obey it and it rewards me. I was born to be rich in thought, rich in faith, and rich in purpose." },
+  { id: 80, c: "thought_mastery", t: "I no longer ask for riches; I expect them because I believe. I am guided by infinite intelligence in every decision. My fortune is already built; I now walk the path to receive it." },
+  { id: 81, c: "repetition", t: "As I sleep, my belief grows stronger. My identity is shaped by my repeated commands. I plant faith and I reap destiny." },
+  { id: 83, c: "identity", t: "I am the type of person who commands belief. I install confidence. I shape destiny. I do not speak weakness. I repeat identity until it becomes law." },
+  { id: 84, c: "identity", t: "I am the type of person who walks in calm confidence." },
+  { id: 85, c: "identity", t: "I am the type of person who succeeds through clarity and action." },
+  { id: 86, c: "identity", t: "I am the type of person who keeps his word and acts with resolve." },
+  { id: 87, c: "repetition", t: "I believe in the man I speak myself to be. Each word becomes my law. Each law becomes my habit. Each habit builds my result." },
+  { id: 88, c: "identity", t: "I'm the type of person who is decisive." },
+  { id: 89, c: "identity", t: "I'm the type of person who is focused." },
+  { id: 90, c: "identity", t: "I'm the type of person who moves into action right away." },
+  { id: 91, c: "identity", t: "I'm the type of person who builds wealth with purpose." },
+  { id: 92, c: "identity", t: "I'm the type of person who speaks calmly and leads others." },
+  { id: 93, c: "identity", t: "I'm the type of person who keeps his word." },
+  { id: 94, c: "identity", t: "I'm the type of person who acts immediately on inspired thought." },
+  { id: 95, c: "identity", t: "I'm the type of person who creates peace wherever I go." },
+  { id: 96, c: "identity", t: "I'm the type of person who leads with confidence and clarity." },
+  { id: 97, c: "repetition", t: "Each word I speak is law. Each phrase I choose builds me. Each night I become more of who I have decided to be." },
+  { id: 98, c: "repetition", t: "As I sleep, these truths take root. I am becoming the man I declare. I will wake stronger, clearer, and more definite." },
+  { id: 99, c: "repetition", t: "Each night I reprogram my destiny. I speak with conviction. I sleep with clarity. I rise with purpose." },
+  { id: 100, c: "repetition", t: "I continue this practice without delay. I grow in repetition. I strengthen belief. I live the identity I declare." },
+  { id: 101, c: "repetition", t: "I do not drift. I do not delay. I do not doubt. I repeat truth. I become belief. I live in obedience to purpose." },
+  { id: 102, c: "repetition", t: "I do this not for entertainment, but for elevation. I am becoming the man of my aim." },
+  { id: 103, c: "repetition", t: "I repeat belief. I defend repetition. I remain vigilant. I reject drift. I build daily. I rise eternally." },
+  { id: 112, c: "repetition", t: "As I sleep, these commands take root. I am no longer who I was. I become who I declare. I rise with decision. I repeat until transformed." },
+  { id: 113, c: "repetition", t: "The law is working. I am commanding it with speech, belief, and repetition. I become the man I declare because I speak it until I believe it, and I believe it until I live it." },
+  { id: 114, c: "boldness", t: "What they call impossible I call my duty. What they reject I claim. What they fear I pursue. I am chosen to do what others dare not." },
+  { id: 115, c: "boldness", t: "I know my aim. I serve it only. I walk toward it daily. I do not drift. I do not doubt. I become the man worthy of impossible success." },
+  { id: 116, c: "boldness", t: "I believe in my aim. I believe in myself. I believe in the power of thought backed by faith. I do not wait; I decide and I do." },
+  { id: 117, c: "boldness", t: "I reject every voice but the one that pushes me forward. I am immune to distraction. I am blind to failure. I hear only purpose." },
+  { id: 118, c: "action_urgency", t: "I act while others think. I plan while others sleep. I correct while others complain. I attract results through movement." },
+  { id: 119, c: "boldness", t: "I am the man my goal demands. I dress, walk, speak, and act as the finished result. I do not return to old ways. I ascend daily." },
+  { id: 120, c: "boldness", t: "My pain is fuel. My delay is proof. My burden is training. I persist where others fold. I continue until the impossible bows to me." },
+  { id: 121, c: "boldness", t: "I do what they called impossible. I live what others only speak. I begin now. I decide now. I command success with thought, faith, and daily motion." },
+  { id: 122, c: "thought_mastery", t: "This thought is not of my aim. I do not accept it. I think only on what I have chosen." },
+  { id: 123, c: "thought_mastery", t: "I am the master of my thoughts. I choose what I attract. I think only what supports my aim. I hold my desire with discipline. I do not drift. I do not fear. I think on purpose and I attract what I have chosen." },
+  { id: 124, c: "thought_mastery", t: "I attract success by thinking success. I become wealth by thinking wealth. I draw strength by thinking strength. My thoughts, felt with emotion, shape my reality." },
+  { id: 125, c: "thought_mastery", t: "Everything is working for me. I attract the people and ideas I need. I move forward every day. My belief grows with repetition." },
+  { id: 126, c: "thought_mastery", t: "I do not drift. I do not fear. I think and feel on purpose. I repeat belief daily. I attract exactly what I decide to become." },
+  { id: 129, c: "definite_aim", t: "I claim my purpose now. I write it now. I repeat it now. I become it now." },
+  { id: 134, c: "definite_aim", t: "I write my plans. I live by structure. I obey my purpose. I attract success by organizing my thought into action." },
+  { id: 135, c: "definite_aim", t: "I choose only influences that increase my power. I surround myself with minds of purpose. I attract only what is aligned with my aim. I am loyal to my vision. I reject all voices that weaken it." },
+  { id: 137, c: "action_urgency", t: "I do not hesitate. I do not wait. I act now. I act daily. I act in faith. My action is my proof. My movement is my magnet." },
+  { id: 138, c: "definite_aim", t: "I attract what I think. I magnetize what I believe. I act on what I decide. I repeat what I want. I command what I become." },
+  { id: 139, c: "definite_aim", t: "I impress my definite aim into my subconscious and it obeys." },
+  { id: 140, c: "sleep_night", t: "Each night I sleep, my mind works for me, arranging the riches I have demanded." },
+  { id: 141, c: "definite_aim", t: "I walk in peace, command my day, and act from purpose at all times." },
+  { id: 142, c: "sleep_night", t: "The words I repeat before bed build my wealth, shape my identity, and direct my habits." },
+  { id: 143, c: "definite_aim", t: "I am confident, bold, and calm. I move with decisiveness and purpose." },
+  { id: 144, c: "definite_aim", t: "I attract wealth, influence, and leadership because I speak and serve with power." },
+  { id: 145, c: "repetition", t: "I now train my mind to expect greatness, and every night I deepen my command." },
+  { id: 146, c: "repetition", t: "I repeat my aim nightly until my mind and actions move without hesitation." },
+  { id: 147, c: "sleep_night", t: "I do not sleep in fear; I sleep in power. My thoughts tonight are my life tomorrow." },
+  { id: 148, c: "definite_aim", t: "I am the man who creates wealth because I think, speak, and act with purpose." },
+  { id: 150, c: "repetition", t: "I repeat only what I desire to become." },
+  { id: 151, c: "repetition", t: "I am now the man I once hoped to be." },
+  { id: 202, c: "repetition", t: "What I repeat, I become." },
+  { id: 203, c: "identity", t: "I am definite, I am persistent, I am disciplined, I am courageous, I am magnetic, I am master." },
+  { id: 204, c: "faith", t: "What I believe, I must achieve." },
+  { id: 205, c: "faith", t: "I believe in my decree, I believe in my persistence, I believe in my service, I believe in my destiny." },
+  { id: 206, c: "faith", t: "I believe in myself completely. I believe in the power of my mind. I believe that success is mine because I choose to claim it now." },
+  { id: 207, c: "faith", t: "I no longer ask if I will succeed. I know I am already succeeding." },
+  { id: 208, c: "identity", t: "Success is not something I chase. It is something I become. I walk as if it's already mine, because it is." },
+  { id: 209, c: "identity", t: "Everything I need is already within me." },
+  { id: 210, c: "divine_rhythm", t: "I am in perfect harmony with the energy of God and the universe." },
+  { id: 211, c: "thought_mastery", t: "My thoughts create my reality; I choose to think big." },
+  { id: 212, c: "identity", t: "I am destined to achieve great things; greatness lives in me." },
+  { id: 213, c: "identity", t: "I am becoming the person I was meant to be." },
+  { id: 214, c: "identity", t: "I possess within me all the power I need." },
+  { id: 215, c: "thought_mastery", t: "My mind is closed to all negative influences." },
+  { id: 216, c: "gratitude", t: "I give thanks for this day and its opportunities." },
+  { id: 217, c: "thought_mastery", t: "My mind is a fortress; no fear can enter. I guard its gates. I choose what I allow." },
+  { id: 218, c: "thought_mastery", t: "I control what enters my mind. My attention serves my purpose. My mind rejects defeat." },
+  { id: 219, c: "definite_aim", t: "I demand riches, I demand definiteness, I demand mastery." },
+  { id: 220, c: "peace_prosperity", t: "I live in abundance, I walk in courage, I radiate vitality, I am loved and loving, I am strong in every season, I am eternal in purpose." },
+  { id: 221, c: "peace_prosperity", t: "I have the divine right to be prosperous, happy, and abundant." },
+  { id: 222, c: "sleep_night", t: "As I sleep, I grow richer. My mind engraves wealth while I rest. Each morning I awake stronger, more confident, more abundant." },
+  { id: 223, c: "thought_mastery", t: "I command my subconscious to build wealth. I command it to open doors. I command it to reveal plans." },
+  { id: 224, c: "circulation", t: "I attract money naturally. Wealth belongs to me. Abundance flows to me without effort, because it is law." },
+  { id: 225, c: "circulation", t: "Money flows to me because I am in harmony with wealth. Opportunities appear effortlessly because I've trained my mind to see them." },
+  { id: 226, c: "peace_prosperity", t: "I think rich thoughts, I feel worthy thoughts, and because of that, I live a rich, worthy life." },
+  { id: 227, c: "sleep_night", t: "I am attracting wealth even as I sleep. Money is drawn to me with ease because I believe I deserve it." },
+  { id: 228, c: "peace_prosperity", t: "I am becoming magnetic to success, magnetic to wealth, magnetic to every dream I once thought was out of reach." },
+  { id: 229, c: "peace_prosperity", t: "I do not chase. I attract. I align." },
+  { id: 230, c: "circulation", t: "I attract wealth through service to others." },
+  { id: 231, c: "action_urgency", t: "I decide, I persist, I command, I attract, I conquer, I rise." },
+  { id: 232, c: "action_urgency", t: "I persist until I succeed." },
+  { id: 233, c: "sleep_night", t: "My desire is definite. My goal is certain. I engrave it deep tonight, and it grows as I rest." },
+  { id: 234, c: "action_urgency", t: "I act today with discipline, courage, and focus." },
+  { id: 235, c: "definite_aim", t: "My definite chief aim guides my every action." },
+  { id: 236, c: "action_urgency", t: "Today I will go the extra mile in all I do." },
+  { id: 237, c: "action_urgency", t: "I am building my success with patience and persistence." },
+  { id: 238, c: "action_urgency", t: "I act with decision and courage today." },
+  { id: 239, c: "definite_aim", t: "I decide. My word is law to me. My decision bends destiny." },
+  { id: 240, c: "action_urgency", t: "I begin now. I act today. Delay cannot chain me." },
+  { id: 241, c: "action_urgency", t: "I persist until victory is won. Delay cannot break me." },
+  { id: 242, c: "action_urgency", t: "I act as the master I am, and action proves belief. My outer world reflects my inner order." },
+  { id: 243, c: "definite_aim", t: "I am the victor. My words are law, my actions are certain. The outcome is mine before the world sees it." },
+  { id: 244, c: "thought_mastery", t: "I unite in harmony with chosen allies. Together our field commands destiny." },
+  { id: 245, c: "boldness", t: "I transform every failure into a stepping stone." },
+  { id: 246, c: "boldness", t: "Fear is not my master. I strip it of its disguise. I call fear by its name, I face it directly, I rise above it, I act in spite of it." },
+  { id: 247, c: "boldness", t: "Fear is my teacher, not my master. It shows me where to grow and I obey." }
+];
+const AFF_BY_ID = {}; AFFIRMATIONS.forEach(a=>{ AFF_BY_ID[a.id] = a; });
+function catById(id){ return CATEGORIES.find(c=>c.id===id) || CATEGORIES[0]; }
+function listFor(catId){
+  if(!catId || catId === 'all') return AFFIRMATIONS;
+  return AFFIRMATIONS.filter(a=>a.c === catId);
+}
+/* Deterministic daily pick — replicated exactly from the capture:
+   dayOfYear from local Jan-0, index = dayOfYear % 163, file order. */
+function getDailyAffirmation(date){
+  const d = date || new Date();
+  const start = new Date(d.getFullYear(), 0, 0);
+  const diff = d - start;
+  const dayOfYear = Math.floor(diff / 86400000);
+  const index = dayOfYear % AFFIRMATIONS.length;
+  return AFFIRMATIONS[index];
+}
+
+/* ================= state ================= */
+function defState(){ return { favorites: [], seen: [], streak: { count: 0, lastDate: null },
+  rate: 0.9, pitch: 1, voice: "", playlists: [], mode: "listen", cat: "all" }; }
+let S = defState();
+function numIn(v, lo, hi, dflt){ v = Number(v); return (isFinite(v) && v >= lo && v <= hi) ? v : dflt; }
+function cleanPlaylist(p){
+  if(!p || typeof p.name !== 'string' || !Array.isArray(p.items)) return null;
+  const items = p.items.filter(x=>AFF_BY_ID[x]);
+  return { id: typeof p.id === 'string' ? p.id : uid(), name: p.name.slice(0, 60), items };
+}
+function norm(d){
+  const o = defState();
+  if(Array.isArray(d.favorites)) o.favorites = d.favorites.filter(x=>AFF_BY_ID[x]);
+  if(Array.isArray(d.seen)) o.seen = d.seen.filter(x=>AFF_BY_ID[x]);
+  if(d.streak && typeof d.streak.count === 'number') o.streak = { count: Math.max(0, Math.floor(d.streak.count)), lastDate: typeof d.streak.lastDate === 'string' ? d.streak.lastDate : null };
+  o.rate = numIn(d.rate, 0.7, 1.2, 0.9); o.pitch = numIn(d.pitch, 0.5, 1.5, 1);
+  if(typeof d.voice === 'string') o.voice = d.voice;
+  if(Array.isArray(d.playlists)) o.playlists = d.playlists.map(cleanPlaylist).filter(Boolean);
+  if(d.mode === 'cards') o.mode = 'cards';
+  if(typeof d.cat === 'string' && catById(d.cat)) o.cat = d.cat;
+  return o;
+}
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(LS)); if(d) S = norm(d); }catch(e){}
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){} }
+function uid(){ return 'x' + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2400); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+
+/* Streak — replicated exactly from the capture (recordSession):
+   UTC date strings; same day = no change; yesterday = +1; else reset to 1.
+   Called when Play is pressed and when a flashcard is marked seen. */
+function recordSession(){
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const prev = S.streak || { count: 0, lastDate: null };
+  if(prev.lastDate === todayStr) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yStr = y.toISOString().slice(0, 10);
+  const count = prev.lastDate === yStr ? prev.count + 1 : 1;
+  S.streak = { count, lastDate: todayStr };
+  save();
+}
+function toggleFavorite(id){
+  const i = S.favorites.indexOf(id);
+  if(i >= 0) S.favorites.splice(i, 1); else S.favorites.push(id);
+  save();
+}
+function markSeen(id){
+  if(!S.seen.includes(id)){ S.seen.push(id); save(); }
+}
+
+/* ================= entitlement: purchase mirror ================= */
+function purchaseOwned(){ try{ return localStorage.getItem(LSPRO) === '1'; }catch(e){ return false; } }
+function isPro(){ return purchaseOwned(); }
+function proSource(){ return purchaseOwned() ? 'purchase' : null; }
+
+/* ================= navigation (fleet back-nav standard) ================= */
+const VIEW_TITLES = { home:'Home', pro:'Home', playlists:'Home', pldetail:'Playlists', more:'Home' };
+let navStack = [{ view: 'home', scroll: 0 }];
+function curView(){ return navStack[navStack.length - 1].view; }
+function setSub(){ try{ if(window.AndroidBridge) AndroidBridge.setSubScreen(navStack.length > 1); }catch(e){} }
+function show(){
+  const v = curView();
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('on'));
+  $('view-' + v).classList.add('on');
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.tab === v));
+  const entry = navStack[navStack.length - 1];
+  requestAnimationFrame(()=>{ window.scrollTo(0, entry.scroll || 0); });
+  setSub();
+  if(v === 'home') renderHome();
+  if(v === 'pro') renderPro();
+  if(v === 'playlists') renderPlaylists();
+  if(v === 'more') renderMore();
+}
+function stashScroll(){ navStack[navStack.length - 1].scroll = window.scrollY || 0; }
+function go(view){ stashScroll(); navStack.push({ view, scroll: 0 }); show(); }
+function tabTo(view){
+  if(curView() === view && navStack.length === 1) return;
+  stopPlayback();
+  navStack = [{ view, scroll: 0 }]; show();
+}
+function back(){
+  if(navStack.length <= 1) return false;
+  stopPlayback();
+  navStack.pop(); show(); return true;
+}
+window.PRBack = function(){ return back(); };
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click', ()=>back()));
+document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click', ()=>tabTo(b.dataset.tab)));
+window.__setInsets = function(top, bottom){
+  document.documentElement.style.setProperty('--sat', top + 'px');
+  document.documentElement.style.setProperty('--sab', bottom + 'px');
+};
+
+/* ================= TTS (native bridge first, speechSynthesis fallback) ================= */
+let ttsVoices = [];
+let speakSeq = 0;
+let onSpeakDone = null;
+function ttsSpeak(text, done){
+  speakSeq++;
+  const my = speakSeq;
+  onSpeakDone = done || null;
+  if(window.TtsBridge){
+    try{ TtsBridge.speak(String(text), S.rate, S.pitch, S.voice || ''); return; }catch(e){}
+  }
+  if(window.speechSynthesis){
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text));
+      u.rate = S.rate; u.pitch = S.pitch;
+      if(S.voice){
+        const v = speechSynthesis.getVoices().find(v=>v.voiceURI === S.voice || v.name === S.voice);
+        if(v){ u.voice = v; u.lang = v.lang; }
+      }
+      let fired = false;
+      const fire = ()=>{ if(!fired && my === speakSeq){ fired = true; if(onSpeakDone) onSpeakDone(); } };
+      u.onend = fire; u.onerror = fire;
+      setTimeout(()=>speechSynthesis.speak(u), 60);
+      return;
+    }catch(e){}
+  }
+  /* No speech available at all: advance on a reading-time estimate so the set still flows. */
+  const words = String(text).split(/\s+/).length;
+  setTimeout(()=>{ if(my === speakSeq && onSpeakDone) onSpeakDone(); }, Math.max(1200, words * 420 / S.rate));
+}
+function ttsStop(){
+  speakSeq++;
+  onSpeakDone = null;
+  if(window.TtsBridge){ try{ TtsBridge.stop(); }catch(e){} }
+  if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
+}
+window.__onTtsDone = function(){ if(onSpeakDone) onSpeakDone(); };
+function loadVoices(){
+  if(window.TtsBridge){
+    try{
+      const arr = JSON.parse(TtsBridge.getVoices() || '[]');
+      ttsVoices = arr.map(v=>({ name: v.name, lang: v.lang }));
+      renderVoiceOptions(); return;
+    }catch(e){}
+  }
+  if(window.speechSynthesis){
+    const fill = ()=>{
+      ttsVoices = speechSynthesis.getVoices().map(v=>({ name: v.name, lang: v.lang, uri: v.voiceURI }));
+      renderVoiceOptions();
+    };
+    fill();
+    speechSynthesis.onvoiceschanged = fill;
+  }
+}
+function renderVoiceOptions(){
+  const sel = $('vc-select');
+  if(!sel) return;
+  sel.innerHTML = '';
+  const def = document.createElement('option'); def.value = ''; def.textContent = 'Default voice';
+  sel.appendChild(def);
+  ttsVoices.forEach(v=>{
+    const o = document.createElement('option');
+    o.value = v.uri || v.name; o.textContent = v.name + ' (' + v.lang + ')';
+    sel.appendChild(o);
+  });
+  sel.value = S.voice || '';
+}
+
+/* ================= Listen mode ================= */
+let playList = AFFIRMATIONS;   /* current target list (category or playlist) */
+let playTarget = { kind: 'cat', id: 'all' };
+let playOrder = [];            /* indexes into playList */
+let playPos = 0;
+let playing = false;
+let shuffleOn = false;
+function currentAff(){ return playList[playOrder[playPos]]; }
+function setTarget(kind, id){
+  playTarget = { kind, id };
+  if(kind === 'playlist'){
+    const pl = S.playlists.find(p=>p.id === id);
+    playList = pl ? pl.items.map(x=>AFF_BY_ID[x]).filter(Boolean) : [];
+  } else {
+    playList = listFor(id);
+  }
+  rebuildOrder(); playPos = 0;
+  renderPlay();
+}
+function rebuildOrder(){
+  playOrder = playList.map((_, i)=>i);
+  if(shuffleOn){
+    for(let i = playOrder.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = playOrder[i]; playOrder[i] = playOrder[j]; playOrder[j] = t;
+    }
+  }
+}
+function renderPlay(){
+  const a = currentAff();
+  if(!a){
+    $('pl-text').textContent = 'This list is empty.';
+    $('pl-cat').textContent = ''; $('pl-sym').textContent = '✦'; $('pl-pos').textContent = '0 / 0';
+    $('pl-bar').style.width = '0%'; return;
+  }
+  const cat = catById(a.c);
+  $('pl-sym').textContent = cat.symbol;
+  $('pl-cat').textContent = cat.name;
+  $('pl-text').textContent = a.t;
+  $('pl-pos').textContent = (playPos + 1) + ' / ' + playList.length;
+  $('pl-bar').style.width = ((playPos + 1) / playList.length * 100) + '%';
+  $('pl-fav').classList.toggle('on', S.favorites.includes(a.id));
+  $('pl-rate').textContent = S.rate.toFixed(1) + '×';
+  $('pl-shuffle').classList.toggle('on', shuffleOn);
+  $('pl-play').textContent = playing ? '⏸' : '▶';
+}
+function speakCurrent(){
+  const a = currentAff();
+  if(!a){ playing = false; renderPlay(); return; }
+  ttsSpeak(a.t, ()=>{
+    if(!playing) return;
+    if(playPos < playOrder.length - 1){ playPos++; renderPlay(); speakCurrent(); }
+    else { playing = false; renderPlay(); }
+  });
+  renderPlay();
+}
+function startPlayback(){
+  if(!playList.length) return;
+  recordSession(); renderCounters();
+  playing = true;
+  speakCurrent();
+}
+function stopPlayback(){
+  if(playing){ playing = false; }
+  ttsStop();
+  renderPlay();
+}
+function advance(dir){
+  if(!playList.length) return;
+  const was = playing;
+  ttsStop();
+  playPos = (playPos + dir + playList.length) % playList.length;
+  playing = was;
+  if(was) speakCurrent(); else renderPlay();
+}
+
+/* ================= Flashcards ================= */
+let fcList = AFFIRMATIONS, fcPos = 0, fcFlipped = false;
+function setFcTarget(catId){ fcList = listFor(catId); fcPos = 0; fcFlipped = false; renderCard(); }
+function renderCard(){
+  const a = fcList[fcPos];
+  $('fcard').classList.toggle('flip', fcFlipped);
+  if(!a){ $('fc-text').textContent = ''; $('fc-pos').textContent = '0 / 0'; return; }
+  const cat = catById(a.c);
+  $('fc-sym').textContent = cat.symbol;
+  $('fc-cat').textContent = cat.name;
+  $('fc-text').textContent = a.t;
+  $('fc-bsym').textContent = cat.symbol;
+  $('fc-bcat').textContent = cat.name;
+  $('fc-bcount').textContent = fcList.length + (fcList.length === 1 ? ' affirmation' : ' affirmations') + ' in this set';
+  $('fc-fav').textContent = S.favorites.includes(a.id) ? '♥ Favorited' : '♥ Favorite';
+  $('fc-pos').textContent = (fcPos + 1) + ' / ' + fcList.length;
+}
+function fcGo(dir){
+  fcFlipped = false; renderCard();
+  setTimeout(()=>{ fcPos = (fcPos + dir + fcList.length) % fcList.length; renderCard(); }, 120);
+}
+
+/* ================= Home render ================= */
+function renderCounters(){
+  $('ct-streak').textContent = S.streak.count;
+  $('ct-saved').textContent = S.favorites.length;
+  $('ct-seen').textContent = S.seen.length + ' / ' + AFFIRMATIONS.length;
+}
+function renderHome(){
+  renderCounters();
+  const d = getDailyAffirmation();
+  $('daily-text').textContent = d.t;
+  const cat = catById(d.c);
+  $('daily-cat').textContent = cat.symbol + ' ' + cat.name;
+  renderChips();
+  renderMode();
+  renderVoiceGate();
+}
+function renderChips(){
+  const box = $('chips'); box.innerHTML = '';
+  CATEGORIES.forEach(c=>{
+    const n = c.id === 'all' ? AFFIRMATIONS.length : listFor(c.id).length;
+    const b = document.createElement('button');
+    b.className = 'chip' + ((playTarget.kind === 'cat' && S.cat === c.id) ? ' on' : '');
+    b.innerHTML = esc(c.symbol) + ' ' + esc(c.name) + '<span class="n">' + n + '</span>';
+    b.addEventListener('click', ()=>{
+      S.cat = c.id; save();
+      stopPlayback();
+      setTarget('cat', c.id);
+      setFcTarget(c.id);
+      renderChips();
+    });
+    box.appendChild(b);
+  });
+  if(playTarget.kind === 'playlist'){
+    const pl = S.playlists.find(p=>p.id === playTarget.id);
+    if(pl){
+      const b = document.createElement('button');
+      b.className = 'chip on';
+      b.innerHTML = '☰ ' + esc(pl.name) + '<span class="n">' + pl.items.length + '</span>';
+      box.appendChild(b);
+    }
+  }
+}
+function renderMode(){
+  $('tg-listen').classList.toggle('on', S.mode === 'listen');
+  $('tg-cards').classList.toggle('on', S.mode === 'cards');
+  $('mode-listen').style.display = S.mode === 'listen' ? '' : 'none';
+  $('mode-cards').style.display = S.mode === 'cards' ? '' : 'none';
+  if(S.mode === 'listen') renderPlay(); else renderCard();
+}
+function renderVoiceGate(){
+  const pro = isPro();
+  $('voicebox').style.display = pro ? '' : 'none';
+  $('voice-lock').style.display = pro ? 'none' : '';
+  $('vc-pitch').value = S.pitch;
+  $('vc-pitch-val').textContent = Number(S.pitch).toFixed(1);
+  renderVoiceOptions();
+}
+
+/* ================= Pro screen ================= */
+let billing = { status: 'unknown', owned: false, price: null };
+window.__onBilling = function(json){
+  try{ billing = JSON.parse(json); }catch(e){ return; }
+  if(billing.owned){
+    try{ localStorage.setItem(LSPRO, '1'); }catch(e){}
+  }
+  if(curView() === 'pro') renderPro();
+  if(curView() === 'more') renderMore();
+};
+function billingState(){
+  if(window.BillingBridge){
+    try{ return JSON.parse(BillingBridge.getState()); }catch(e){}
+  }
+  return billing;
+}
+function renderPro(){
+  const st = billingState();
+  if(st && st.owned){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){} }
+  const pro = isPro(), src = proSource();
+  $('pro-state').textContent = pro ? 'Pro — unlocked' : 'Free';
+  $('pro-state-sub').textContent = pro
+    ? 'Pro is active on this device. Voice controls and custom playlists are yours.'
+    : 'You are on the free tier. Everything below unlocks the moment Pro is yours.';
+  const price = (st && st.price) ? st.price : '$0.99';
+  $('pro-buy').textContent = pro ? 'Pro is yours' : ('Unlock Pro — ' + price);
+  $('pro-buy').disabled = pro;
+  $('pro-billing-note').textContent = (!window.BillingBridge)
+    ? 'App Store billing is not available in this context — nothing can be charged here.'
+    : (st && st.status === 'unavailable' ? 'The App Store is not reachable right now. Your free tier is unaffected.' : '');
+  renderVoiceGate();
+}
+function renderMore(){
+  const pro = isPro(), src = proSource();
+  $('more-state').textContent = pro ? 'Pro — unlocked' : 'Free';
+  $('more-state-sub').textContent = pro
+    ? 'Voice controls and custom playlists are active.'
+    : 'All 163 affirmations are free. Pro adds voice controls and custom playlists for $0.99, once.';
+  $('more-gopro').textContent = pro ? 'Pro is active' : 'See Pro';
+}
+
+/* ================= playlists ================= */
+let pdId = null;
+function renderPlaylists(){
+  const pro = isPro();
+  $('pl-lock').style.display = pro ? 'none' : '';
+  $('pl-create-wrap').style.display = pro ? '' : 'none';
+  const box = $('pl-list'); box.innerHTML = '';
+  if(!pro) return;
+  if(!S.playlists.length){
+    box.innerHTML = '<div class="empty">No playlists yet. Name one above, then add affirmations from the Listen card.</div>';
+    return;
+  }
+  S.playlists.forEach(pl=>{
+    const row = document.createElement('div'); row.className = 'plitem';
+    row.innerHTML = '<div class="nm">' + esc(pl.name) + '<div class="meta">' + pl.items.length + (pl.items.length === 1 ? ' affirmation' : ' affirmations') + '</div></div>';
+    const play = document.createElement('button'); play.className = 'amberb'; play.textContent = '▶ Play';
+    play.addEventListener('click', ()=>{ playPlaylist(pl.id); });
+    const open = document.createElement('button'); open.textContent = 'Open';
+    open.addEventListener('click', ()=>{ pdId = pl.id; go('pldetail'); renderPlDetail(); });
+    row.appendChild(play); row.appendChild(open);
+    box.appendChild(row);
+  });
+}
+function playPlaylist(id){
+  stopPlayback();
+  tabTo('home');
+  S.cat = 'all'; save();
+  setTarget('playlist', id);
+  renderChips();
+  toast('Playing your playlist');
+  startPlayback();
+}
+function renderPlDetail(){
+  const pl = S.playlists.find(p=>p.id === pdId);
+  if(!pl){ back(); return; }
+  $('pd-name').textContent = pl.name;
+  $('pd-meta').textContent = pl.items.length + (pl.items.length === 1 ? ' affirmation' : ' affirmations');
+  const box = $('pd-items'); box.innerHTML = '';
+  if(!pl.items.length) box.innerHTML = '<div class="empty">Nothing here yet. Add affirmations from the Listen card with “Add to playlist”.</div>';
+  pl.items.forEach((aid, idx)=>{
+    const a = AFF_BY_ID[aid]; if(!a) return;
+    const cat = catById(a.c);
+    const row = document.createElement('div'); row.className = 'qitem';
+    row.innerHTML = '<div class="qt"><span class="qc">' + esc(cat.name) + '</span><br>' + esc(a.t) + '</div>';
+    const rm = document.createElement('button'); rm.textContent = '✕'; rm.setAttribute('aria-label', 'Remove');
+    rm.addEventListener('click', ()=>{ pl.items.splice(idx, 1); save(); renderPlDetail(); });
+    row.appendChild(rm);
+    box.appendChild(row);
+  });
+}
+function addCurrentToPlaylist(){
+  if(!isPro()){ go('pro'); return; }
+  const a = currentAff();
+  if(!a){ toast('Nothing to add'); return; }
+  if(!S.playlists.length){ go('playlists'); toast('Create a playlist first'); return; }
+  if(S.playlists.length === 1){
+    const pl = S.playlists[0];
+    if(pl.items.includes(a.id)){ toast('Already in ' + pl.name); return; }
+    pl.items.push(a.id); save(); toast('Added to ' + pl.name); return;
+  }
+  /* multiple playlists: add to the most recent one for a one-tap flow */
+  const pl = S.playlists[S.playlists.length - 1];
+  if(pl.items.includes(a.id)){ toast('Already in ' + pl.name); return; }
+  pl.items.push(a.id); save(); toast('Added to ' + pl.name);
+}
+
+/* ================= backup / restore ================= */
+function doExport(){
+  const payload = { app: 'innerlaw', v: 1, state: JSON.parse(JSON.stringify(S)),
+    entitlement: purchaseOwned() ? { source: 'purchase' } : null };
+  const text = JSON.stringify(payload, null, 2);
+  const name = 'innerlaw-backup.json';
+  if(window.AndroidBridge && AndroidBridge.saveTextFile){
+    try{ AndroidBridge.saveTextFile(name, text); $('more-data-msg').textContent = 'Backup saved to the app downloads folder.'; return; }catch(e){}
+  }
+  const blob = new Blob([text], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  $('more-data-msg').textContent = 'Backup download started.';
+}
+function doImport(file){
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const p = JSON.parse(r.result);
+      if(!p || p.app !== 'innerlaw' || !p.state) throw new Error('shape');
+      const clean = norm(p.state);
+      S = clean; save();
+      /* iOS: a backup file's entitlement field is shape-tolerated but never applied here; Pro state comes from the store only. */
+      stopPlayback();
+      setTarget('cat', S.cat); setFcTarget(S.cat);
+      renderMore(); renderHome();
+      $('more-data-msg').textContent = 'Backup restored.';
+      toast('Backup restored');
+    }catch(e){
+      $('more-data-msg').textContent = 'That file is not a valid Inner Law backup — nothing was changed.';
+    }
+  };
+  r.readAsText(file);
+}
+
+/* ================= wiring ================= */
+function init(){
+  load();
+  /* mode toggle */
+  $('tg-listen').addEventListener('click', ()=>{ S.mode = 'listen'; save(); renderMode(); });
+  $('tg-cards').addEventListener('click', ()=>{ S.mode = 'cards'; save(); renderMode(); });
+  /* daily hear */
+  $('daily-hear').addEventListener('click', ()=>{
+    const d = getDailyAffirmation();
+    stopPlayback();
+    recordSession(); renderCounters();
+    ttsSpeak(d.t, null);
+    toast("Today's affirmation");
+  });
+  /* listen controls */
+  $('pl-play').addEventListener('click', ()=>{ if(playing){ stopPlayback(); } else { startPlayback(); } });
+  $('pl-prev').addEventListener('click', ()=>advance(-1));
+  $('pl-next').addEventListener('click', ()=>advance(1));
+  $('pl-shuffle').addEventListener('click', ()=>{
+    shuffleOn = !shuffleOn;
+    const cur = currentAff();
+    rebuildOrder();
+    if(cur) playPos = Math.max(0, playOrder.findIndex(i=>playList[i] === cur));
+    renderPlay();
+  });
+  $('pl-rate').addEventListener('click', ()=>{
+    if(!isPro()){ go('pro'); return; }
+    let r = Math.round(S.rate * 10) / 10;
+    r = r >= 1.2 ? 0.7 : Math.round((r + 0.1) * 10) / 10;
+    S.rate = r; save(); renderPlay();
+    toast('Speed ' + r.toFixed(1) + '×');
+  });
+  $('pl-fav').addEventListener('click', ()=>{
+    const a = currentAff(); if(!a) return;
+    toggleFavorite(a.id); renderPlay(); renderCounters();
+  });
+  $('pl-addpl').addEventListener('click', addCurrentToPlaylist);
+  /* voice controls (Pro) */
+  $('vc-select').addEventListener('change', ()=>{
+    if(!isPro()){ go('pro'); return; }
+    S.voice = $('vc-select').value; save();
+    if(playing){ const a = currentAff(); if(a) ttsSpeak(a.t, onSpeakDone); }
+  });
+  $('vc-test').addEventListener('click', ()=>{
+    const a = currentAff() || getDailyAffirmation();
+    ttsSpeak(a.t, null);
+  });
+  $('vc-pitch').addEventListener('input', ()=>{
+    S.pitch = Number($('vc-pitch').value); save();
+    $('vc-pitch-val').textContent = S.pitch.toFixed(1);
+  });
+  $('voice-lock-go').addEventListener('click', ()=>go('pro'));
+  /* flashcards */
+  $('fcard').addEventListener('click', (e)=>{
+    if(e.target.closest('button')) return;
+    fcFlipped = !fcFlipped; renderCard();
+  });
+  $('fc-prev').addEventListener('click', ()=>fcGo(-1));
+  $('fc-next').addEventListener('click', ()=>fcGo(1));
+  $('fc-fav').addEventListener('click', ()=>{
+    const a = fcList[fcPos]; if(!a) return;
+    toggleFavorite(a.id); renderCard(); renderCounters();
+  });
+  $('fc-seen').addEventListener('click', ()=>{
+    const a = fcList[fcPos]; if(!a) return;
+    markSeen(a.id); recordSession();
+    renderCard(); renderCounters();
+    toast('Marked seen');
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(curView() !== 'home' || S.mode !== 'cards') return;
+    if(e.key === 'ArrowRight') fcGo(1);
+    else if(e.key === 'ArrowLeft') fcGo(-1);
+    else if(e.key === ' '){ e.preventDefault(); fcFlipped = !fcFlipped; renderCard(); }
+  });
+  /* pro */
+  $('home-gopro').addEventListener('click', ()=>go('pro'));
+  $('more-gopro').addEventListener('click', ()=>go('pro'));
+  $('more-playlists').addEventListener('click', ()=>{
+    if(!isPro()){ go('pro'); return; }
+    go('playlists');
+  });
+  $('pro-buy').addEventListener('click', ()=>{
+    if(isPro()) return;
+    if(window.BillingBridge){
+      try{ BillingBridge.buy(); $('pro-billing-note').textContent = 'Opening the App Store… if nothing appears within a few seconds, the App Store is unreachable right now — your free tier is unaffected.'; return; }catch(e){}
+    }
+    $('pro-billing-note').textContent = 'App Store billing is not available in this context — nothing was charged.';
+  });
+  $('pro-restore').addEventListener('click', ()=>{
+    if(window.BillingBridge){
+      try{ BillingBridge.refresh(); toast('Checking your purchases…'); return; }catch(e){}
+    }
+    toast('Restore needs the App Store — not available here.');
+  });
+  /* playlists */
+  $('pl-create').addEventListener('click', ()=>{
+    const name = ($('pl-new-name').value || '').trim();
+    const err = $('pl-create-err'); err.textContent = '';
+    if(!name){ err.textContent = 'Give the playlist a name first.'; return; }
+    S.playlists.push({ id: uid(), name: name.slice(0, 60), items: [] });
+    save(); $('pl-new-name').value = '';
+    renderPlaylists(); toast('Playlist created');
+  });
+  $('pd-play').addEventListener('click', ()=>{ if(pdId) playPlaylist(pdId); });
+  $('pl-lock-go').addEventListener('click', ()=>go('pro'));
+  $('pd-delete').addEventListener('click', ()=>{
+    S.playlists = S.playlists.filter(p=>p.id !== pdId);
+    save(); toast('Playlist deleted'); back();
+  });
+  /* more: backup */
+  $('more-export').addEventListener('click', doExport);
+  $('more-import').addEventListener('click', ()=>$('more-file').click());
+  $('more-file').addEventListener('change', ()=>{
+    const f = $('more-file').files && $('more-file').files[0];
+    if(f) doImport(f);
+    $('more-file').value = '';
+  });
+  /* resume: re-push billing state */
+  window.__onNativeResume = function(){
+    if(window.BillingBridge){ try{ billing = JSON.parse(BillingBridge.getState()); }catch(e){} }
+    if(billing && billing.owned){ try{ localStorage.setItem(LSPRO, '1'); }catch(e){} }
+  };
+
+  /* boot */
+  setTarget('cat', S.cat);
+  setFcTarget(S.cat);
+  loadVoices();
+  show();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

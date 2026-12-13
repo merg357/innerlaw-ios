@@ -1,0 +1,172 @@
+name: iOS build
+
+# Two modes:
+#  (a) compile-proof (default; runs on push and on manual dispatch with
+#      mode=compile-proof): archives the real app with signing disabled.
+#      Needs NO Apple team, NO secrets. This is the pipeline proof.
+#  (b) signed (manual dispatch only, mode=signed): automatic signing with an
+#      App Store Connect API key from repo secrets, exports an App Store IPA
+#      and uploads it to TestFlight. Requires repo secrets:
+#        ASC_API_KEY_ID, ASC_API_ISSUER_ID, ASC_API_KEY_P8 (base64 of the .p8)
+#      and an ACTIVE Apple Developer membership for the team.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Build mode'
+        type: choice
+        options: [compile-proof, signed]
+        default: compile-proof
+
+permissions:
+  contents: write # the report-back step pushes ci-results/BUILD-RESULT-<run>.md
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ inputs.mode || 'compile-proof' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      MODE: ${{ inputs.mode || 'compile-proof' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor iOS project
+        run: npx cap sync ios
+
+
+      - name: Select Xcode
+        run: |
+          ls /Applications | grep -i Xcode || true
+          xcodebuild -version
+
+      - name: Archive (compile-proof, signing disabled)
+        if: env.MODE == 'compile-proof'
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/InnerLaw.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Archive + export + TestFlight upload (signed)
+        if: env.MODE == 'signed'
+        env:
+          ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          ASC_TEAM_ID: ${{ secrets.ASC_TEAM_ID }}
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          PROFILE_NAME: InnerLaw App Store
+          PROFILE_UUID: f31f9036-a9f7-479a-8165-d6be81be65bf
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "$ASC_API_KEY_P8" | base64 --decode > ~/.appstoreconnect/private_keys/AuthKey_${ASC_API_KEY_ID}.p8
+          # Manual signing: automatic signing cannot work in CI — the team
+          # has no registered devices, so Xcode cannot generate the
+          # development provisioning profile it insists on. The distribution
+          # certificate (.p12) and App Store profile were created through
+          # the ASC API and are injected as secrets.
+          KEYCHAIN="$RUNNER_TEMP/ci-signing.keychain-db"
+          KEYCHAIN_PW="ci-ephemeral"
+          security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          echo "$BUILD_CERTIFICATE_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PW" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm -f "$RUNNER_TEMP/dist.p12"
+          mkdir -p ~/Library/MobileDevice/"Provisioning Profiles"
+          echo "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/"Provisioning Profiles"/"$PROFILE_UUID".mobileprovision
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>stripSwiftSymbols</key><true/>
+            <key>teamID</key><string>${ASC_TEAM_ID}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.mergifystudios.innerlaw</key><string>${PROFILE_NAME}</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/InnerLaw.xcarchive" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            DEVELOPMENT_TEAM="$ASC_TEAM_ID" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/InnerLaw.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+          xcrun altool --upload-app \
+            -f "$RUNNER_TEMP"/export/*.ipa \
+            -t ios \
+            --apiKey "$ASC_API_KEY_ID" \
+            --apiIssuer "$ASC_API_ISSUER_ID"
+
+      - name: Report result back to ci-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          RESULT_DIR="$RUNNER_TEMP/ci-results"
+          git clone --quiet --depth 1 --branch ci-results \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RESULT_DIR" 2>/dev/null \
+          || { mkdir -p "$RESULT_DIR"; git -C "$RESULT_DIR" init --quiet; git -C "$RESULT_DIR" checkout --quiet --orphan ci-results; }
+          mkdir -p "$RESULT_DIR/ci-results"
+          OUT="$RESULT_DIR/ci-results/BUILD-RESULT-${GITHUB_RUN_ID}.md"
+          {
+            echo "# iOS build result — run ${GITHUB_RUN_ID}"
+            echo
+            echo "- mode: ${MODE}"
+            echo "- job status: ${{ job.status }}"
+            echo "- commit: ${GITHUB_SHA}"
+            echo "- run: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- finished (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo '## xcodebuild log (tail)'
+            echo '```'
+            tail -n 120 "$RUNNER_TEMP/xcodebuild.log" 2>/dev/null || echo "(no xcodebuild log captured)"
+            echo '```'
+          } > "$OUT"
+          git -C "$RESULT_DIR" config user.name "github-actions[bot]"
+          git -C "$RESULT_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$RESULT_DIR" add ci-results
+          git -C "$RESULT_DIR" commit --quiet -m "ci result for run ${GITHUB_RUN_ID} (${MODE}: ${{ job.status }})" || exit 0
+          git -C "$RESULT_DIR" push --quiet \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results

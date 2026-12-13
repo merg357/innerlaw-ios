@@ -1,0 +1,8 @@
+{
+  "appId": "com.mergifystudios.innerlaw",
+  "appName": "The Inner Law",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
